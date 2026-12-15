@@ -1,5 +1,8 @@
 # M300Boot 1.5 — pobieranie
 
+> [Pliki kandydata M300Boot 1.6](../docs/pl/v1.6/README.md) (testy offline; bez kwalifikacji sprzętowej).
+
+
 [English](README.md) · [Polski](README_PL.md)
 
 | Droga | Paczka |

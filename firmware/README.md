@@ -1,5 +1,8 @@
 # M300Boot 1.5 — downloads
 
+> [M300Boot 1.6 candidate downloads](../RELEASE_NOTES_v1.6.md) (offline tested; not hardware qualified).
+
+
 [English](README.md) · [Polski](README_PL.md)
 
 | Route | Package |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6 candidate — 2026-12-15
+
+- Session-local identity instead of factory/UID/options reference-unit locks; strict OEM launcher/source checks, E4/E5 hardware candidate profile.
+- 982 installer/model and 2155 BOOT regression tests passed; 34 skipped; no physical qualification. [Candidate details](RELEASE_NOTES_v1.6.md).
+
+
 [English](CHANGELOG.md) · [Polski](docs/pl/changelog.md)
 
 ## 1.5 — 2026-11-18

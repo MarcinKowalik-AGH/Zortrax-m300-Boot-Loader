@@ -1,5 +1,8 @@
 # M300Boot 1.5 — klasyczna Zortrax M300
 
+> **Kandydat 1.6:** [pakiety i instrukcja](docs/pl/v1.6/README.md). Usuwa blokadę konkretnego UID, rozpoznaje HW04/HW05; OEM v3, OEM v2 niezakwalifikowany. Brak fizycznego testu. Wydanie 1.5 poniżej pozostaje bez zmian.
+
+
 [English](README.md) · [Polski](README_PL.md)
 
 Niezależny bootloader serwisowy: **Marcin Kowalik** · mkowalik@agh.edu.pl. Cel: **klasyczna M300, HW05 / PCB Rev.5.3 / rodzina STM32F103 / zmierzone 256 KiB Flash**. Stały BOOT i instalator SD mają numer **1.5**.

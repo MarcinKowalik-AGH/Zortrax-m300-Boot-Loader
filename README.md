@@ -1,5 +1,8 @@
 # M300Boot 1.5 — classic Zortrax M300
 
+> **Experimental 1.6 candidate:** [download and installation](RELEASE_NOTES_v1.6.md). Removes reference-unit lock and recognizes HW04/HW05; known OEM v3 only (OEM v2 is unqualified), no physical testing yet. The 1.5 release below is unchanged.
+
+
 [English](README.md) · [Polski](README_PL.md)
 
 Independent service bootloader by **Marcin Kowalik** · mkowalik@agh.edu.pl. Target: **classic M300, HW05 / PCB Rev.5.3 / STM32F103-family / measured 256 KiB Flash**. Both permanent BOOT and SD installer identify as **1.5**.
