@@ -1,5 +1,7 @@
 # M300Boot 1.5 — classic Zortrax M300
 
+> **SD installer hotfix 1.6.1:** [prerelease and instructions](RELEASE_NOTES_v1.6.1.md). Fixes the active-NVM false refusal; permanent BOOT remains 1.6. Prefer this candidate to SD installer 1.6. No physical qualification.
+
 > **Experimental 1.6 candidate:** [download and installation](RELEASE_NOTES_v1.6.md). Removes reference-unit lock and recognizes HW04/HW05; known OEM v3 only (OEM v2 is unqualified), no physical testing yet. The 1.5 release below is unchanged.
 
 

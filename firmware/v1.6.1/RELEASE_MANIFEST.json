@@ -1,0 +1,144 @@
+{
+  "version": "1.6.1",
+  "installer": "1.6.1",
+  "status": "RELEASE_CANDIDATE_OFFLINE_TESTED",
+  "date": "2026-12-15",
+  "previous_release": "1.6-rc1",
+  "base_public_commit": "2cbcf7f73c5a8a1c04625e428956cfb8eab563a2",
+  "scope": "Known OEM v3 or exact known M300Boot; STM32F103 256 KiB; HW04/HW05 candidate, physical board/pinout validation required. OEM v2 unsupported.",
+  "device_identity": "Captured from current unit in RAM at preparation; revalidated through two-backup session and write/recovery, no reference UID/option/factory digest. Exact OEM launcher/source checks retained.",
+  "prefix": "First 4096 bytes preserved and verified; no writing or unprotect. If unreadable, stop. The intermediary reads a full 256 KiB internally.",
+  "hardware_tested": false,
+  "installer_model_tests_passed": 680,
+  "compiler": "Debian clang version 19.1.7 (3+b1)",
+  "stage2_code_slack_bytes": 16,
+  "assets_slack_bytes": 4780,
+  "fixed_oem_hook": "0x08001304",
+  "build_stage2": {
+    "entry": "0x8001311",
+    "segments": [
+      {
+        "vaddr": "0x8001000",
+        "paddr": "0x8001000",
+        "file_bytes": 388,
+        "memory_bytes": 388,
+        "flags": 4
+      },
+      {
+        "vaddr": "0x8001184",
+        "paddr": "0x8001184",
+        "file_bytes": 27684,
+        "memory_bytes": 27684,
+        "flags": 5
+      },
+      {
+        "vaddr": "0x803a000",
+        "paddr": "0x803a000",
+        "file_bytes": 7508,
+        "memory_bytes": 7508,
+        "flags": 4
+      },
+      {
+        "vaddr": "0x20000000",
+        "paddr": "0x8007da8",
+        "file_bytes": 584,
+        "memory_bytes": 584,
+        "flags": 7
+      },
+      {
+        "vaddr": "0x20000400",
+        "paddr": "0x20000400",
+        "file_bytes": 0,
+        "memory_bytes": 27368,
+        "flags": 6
+      }
+    ],
+    "write_enabled": true,
+    "boot_enabled": true,
+    "autoboot": true,
+    "hardware_tested": false,
+    "files": {
+      "M300Boot_v1.6_FULL_STAGE2_0x08001000.bin": {
+        "bytes": 28672,
+        "sha256": "f5a81d8371bdfc7660caa8415c9d8248a3de37a2d2646ee67e049d1d1400f7c7"
+      },
+      "M300Boot_v1.6_FULL_ASSETS_0x0803A000.bin": {
+        "bytes": 12288,
+        "sha256": "ff3da428d981a1676a2a213c3d28d2053cb5a463ec2f5d78f851a2c2ec3f5608"
+      },
+      "M300Boot_v1.6_FULL_SPARSE.hex": {
+        "bytes": 112684,
+        "sha256": "8e6245f96de3394cc466dacab1ed19bf5b3a13915e022b497e028aeaae65684c"
+      }
+    },
+    "code_end": "0x8007ff0",
+    "code_slack": 16,
+    "assets_end": "0x803bd54",
+    "assets_slack": 4780
+  },
+  "build_intermediary": {
+    "version": "1.6.1",
+    "OEM_version": "9.8.7",
+    "application_bytes": 102536,
+    "Update_bytes": 102613,
+    "entry": "0x800813d",
+    "end": "0x8021088",
+    "segments": [
+      {
+        "vaddr": "0x8008000",
+        "paddr": "0x8008000",
+        "file_bytes": 316,
+        "memory_bytes": 316,
+        "flags": 4
+      },
+      {
+        "vaddr": "0x800813c",
+        "paddr": "0x800813c",
+        "file_bytes": 101572,
+        "memory_bytes": 101572,
+        "flags": 5
+      },
+      {
+        "vaddr": "0x20000000",
+        "paddr": "0x8020e00",
+        "file_bytes": 648,
+        "memory_bytes": 648,
+        "flags": 7
+      },
+      {
+        "vaddr": "0x20000400",
+        "paddr": "0x20000400",
+        "file_bytes": 0,
+        "memory_bytes": 36164,
+        "flags": 6
+      }
+    ],
+    "tail20": "a73205827815021281f2133dc730c4bfa88b2912",
+    "sha256_update": "90b0ae7e6f4c414f000cad83ac1de904474ef260ec8bd3ae71ea16d9029d9593",
+    "sha256_app": "85c8033578e503ab56204a6af260e4784c55c99790cfdab665d23fb51bb4eeb1",
+    "sha256_m3b": "6a0708b407672da0610f84906f0e082189a9d97027bf0816c59d1bc8e99a9345",
+    "M3B_bytes": 102600,
+    "hardware_tested": false,
+    "compiler": "Debian clang version 19.1.7 (3+b1)"
+  },
+  "assets": [
+    {
+      "name": "M300Boot_v1.6.1_SD_FACTORY_OEMV3.zip",
+      "bytes": 186672,
+      "sha256": "bcd1dc162be60b176a99182e9058e0b628caf686ec9edb9a7df11c8c8af2f7c0"
+    },
+    {
+      "name": "M300Boot_v1.6.1_SD_UPGRADE.zip",
+      "bytes": 148485,
+      "sha256": "c8dd58ce3007dc07d2a7d200f62f899cc056f264f31c5845a1a0e7d4a679864d"
+    }
+  ],
+  "boot_regression_tests_passed": 2155,
+  "boot_regression_tests_skipped": 34,
+  "public_candidate_host_tests_passed": 4,
+  "permanent_boot": "1.6",
+  "change": "OEM source reserved blank check stops at 0x0803E000, preserving all DATA/NVM/factory bytes; permanent BOOT and companion packages are unchanged.",
+  "targeted_installer_regressions_passed": 997,
+  "public_regressions_passed": 21,
+  "historical_full_suite_note": "Two archived ST-LINK test modules require historical fixed-identity tools; not included in the targeted hotfix suite. The permanent BOOT and ST-LINK artifacts are unchanged."
+}

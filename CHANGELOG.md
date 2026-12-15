@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1-rc1 — SD intermediary hotfix (permanent BOOT 1.6)
+
+- Correct OEM reserved-memory boundary at 0x0803E000; retain the complete DATA/NVM/factory region, write whitelist and session guard.
+- New SD-only packages and versioned verifier; BOOT, ST-LINK and diagnostic unchanged.
+
 ## 1.6 candidate — 2026-12-15
 
 - Session-local identity instead of factory/UID/options reference-unit locks; strict OEM launcher/source checks, E4/E5 hardware candidate profile.
