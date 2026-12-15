@@ -1,0 +1,55 @@
+name: Publish HW04 OEM v2 UART audit candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'diagnostics/HW04_OEM_V2/**'
+      - 'diagnostics/HW04_OEM_V2_UART_AUDIT_0.1.0.zip*'
+      - '.github/workflows/release-hw04-oem-v2-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-hw04-audit-0.1.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'MarcinKowalik-AGH/Zortrax-m300-Boot-Loader'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sha256sum -c SHA256SUMS.txt
+      - run: cd diagnostics/HW04_OEM_V2 && sha256sum -c SHA256SUMS.txt
+      - run: python -m unittest discover -s diagnostics/HW04_OEM_V2/tests -v
+      - run: cd diagnostics && sha256sum -c HW04_OEM_V2_UART_AUDIT_0.1.0.zip.sha256
+      - name: Confirm every ZIP member matches the repository
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          root = Path('diagnostics/HW04_OEM_V2')
+          expected = {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts}
+          with zipfile.ZipFile('diagnostics/HW04_OEM_V2_UART_AUDIT_0.1.0.zip') as z:
+              assert z.testzip() is None
+              assert set(z.namelist()) == {'HW04_OEM_V2/'+p for p in expected}
+              for p in expected:
+                  assert z.read('HW04_OEM_V2/'+p) == (root/p).read_bytes()
+          PY
+      - name: Publish immutable prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=hw04-oem-v2-audit-v0.1.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" diagnostics/HW04_OEM_V2_UART_AUDIT_0.1.0.zip diagnostics/HW04_OEM_V2_UART_AUDIT_0.1.0.zip.sha256 --target "$GITHUB_SHA" --prerelease --title "HW04 OEM v2 UART audit 0.1.0 — experimental" --notes "Temporary UART diagnostic, NOT M300Boot installation. First OEM v2 hardware trial pending. See diagnostics/HW04_OEM_V2/README.md. Use only after verifying the exact known working stock recovery file."
+          fi
+          check="$(mktemp -d)"
+          trap 'rm -rf "$check"' EXIT
+          gh release download "$tag" --dir "$check"
+          for file in diagnostics/HW04_OEM_V2_UART_AUDIT_0.1.0.zip diagnostics/HW04_OEM_V2_UART_AUDIT_0.1.0.zip.sha256; do
+            cmp "$file" "$check/$(basename "$file")"
+          done

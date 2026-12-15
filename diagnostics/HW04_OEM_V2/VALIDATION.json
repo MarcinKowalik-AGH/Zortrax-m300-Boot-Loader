@@ -1,0 +1,83 @@
+{
+  "hardware_tested": false,
+  "raw_application_rebuild_sha256_match": true,
+  "compiled_emulator": [
+    {
+      "kib": 256,
+      "commands": [
+        "INFO",
+        "READ SIZE",
+        "READ UID",
+        "READ OPTIONS",
+        "READ BOOT",
+        "READ DATA",
+        "READ TOP",
+        "WRITE FLASH",
+        "READ 08000000",
+        "READ FLASH"
+      ],
+      "result": "PASS",
+      "flash_unchanged": true,
+      "mmio_write_whitelist_verified": true,
+      "uart_bytes": 674730,
+      "writes": [
+        "0x40003000",
+        "0x40010804",
+        "0x40010810",
+        "0x40013804",
+        "0x40013808",
+        "0x4001380c",
+        "0x40013810",
+        "0x40013814",
+        "0x40021000",
+        "0x40021004",
+        "0x4002100c",
+        "0x40021018",
+        "0xe000e010",
+        "0xe000ed08"
+      ]
+    },
+    {
+      "kib": 512,
+      "commands": [
+        "INFO",
+        "READ SIZE",
+        "READ UID",
+        "READ OPTIONS",
+        "READ BOOT",
+        "READ DATA",
+        "READ TOP",
+        "WRITE FLASH",
+        "READ 08000000",
+        "READ FLASH"
+      ],
+      "result": "PASS",
+      "flash_unchanged": true,
+      "mmio_write_whitelist_verified": true,
+      "uart_bytes": 1241938,
+      "writes": [
+        "0x40003000",
+        "0x40010804",
+        "0x40010810",
+        "0x40013804",
+        "0x40013808",
+        "0x4001380c",
+        "0x40013810",
+        "0x40013814",
+        "0x40021000",
+        "0x40021004",
+        "0x4002100c",
+        "0x40021018",
+        "0xe000e010",
+        "0xe000ed08"
+      ]
+    }
+  ],
+  "host_unittest_passed": 8,
+  "actual_recovery_file_hash_validation": "PASS (file owned by tester; not redistributed)",
+  "limitations": [
+    "Synthetic memory and emulated peripheral registers.",
+    "No OEM v2 application handoff, target hardware, RDP, heater behavior or recovery tested.",
+    "OEM Update.bin itself writes APP; full audit is after update."
+  ]
+}

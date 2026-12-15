@@ -1,5 +1,7 @@
 # M300Boot 1.5 — klasyczna Zortrax M300
 
+> **Eksperymentalna diagnostyka HW04 / OEM v2:** [osobny zestaw UART Audit 0.1.0](diagnostics/HW04_OEM_V2/README_PL.md) do odczytu oryginalnego BOOT i dwóch pełnych kopii po aktualizacji aplikacji, bez zdejmowania RDP. Nie jest instalatorem M300Boot dla v2; oczekuje na test fizyczny.
+
 > **Poprawka instalatora SD 1.6.1:** [paczki i instrukcja](docs/pl/v1.6.1/README.md). Usuwa błędną odmowę przy aktywnym NVM; stały BOOT pozostaje 1.6. Zastępuje kandydata instalatora 1.6. Brak fizycznej kwalifikacji.
 
 > **Kandydat 1.6:** [pakiety i instrukcja](docs/pl/v1.6/README.md). Usuwa blokadę konkretnego UID, rozpoznaje HW04/HW05; OEM v3, OEM v2 niezakwalifikowany. Brak fizycznego testu. Wydanie 1.5 poniżej pozostaje bez zmian.

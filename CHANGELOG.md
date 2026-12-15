@@ -1,5 +1,10 @@
 # Changelog
 
+## HW04 OEM v2 UART Audit 0.1.0 (separate experimental diagnostic)
+
+- Minimal T-model temporary UART application for collecting OEM v2 bootloader and two full 256/512 KiB captures. No runtime flash programming or actuator control. Not a v2 installation approval.
+- Exact rollback-file integrity gate, two-card instructions, passive identity probe, fixed-range collector with pair, CRC and overlap validation. Hardware handoff not tested.
+
 ## 1.6.1-rc1 — SD intermediary hotfix (permanent BOOT 1.6)
 
 - Correct OEM reserved-memory boundary at 0x0803E000; retain the complete DATA/NVM/factory region, write whitelist and session guard.

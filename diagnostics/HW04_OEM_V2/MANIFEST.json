@@ -1,0 +1,22 @@
+{
+  "kit": "HW04_OEM_V2_UART_AUDIT_0.1.0",
+  "status": "EXPERIMENTAL_OFFLINE_TESTED_PENDING_HARDWARE",
+  "hardware_tested": false,
+  "target": "classic M300 with OEM v2, converted M200 board; physical MCU/pinout must be confirmed before trial",
+  "wire_protocol": "HW04AUDIT/0.1.0",
+  "baud": 250000,
+  "outer_magic": "ZRTXUPDT",
+  "outer_version": "9.9.5",
+  "inner_version": "9.9.5",
+  "app_base": "0x08008000",
+  "application_bytes": 1968,
+  "application_sha256": "8a3bdd7cf6a58e52a75d2401629e4a4d37ea8fefa7316ed69b13b32e4114d819",
+  "signed_payload_bytes": 2048,
+  "signed_payload_sha256": "bca8407386796f1a41b7786bfcda4ce7a7ed63b03bc2f9d2083061d5737d9105",
+  "update_bytes": 2069,
+  "update_sha256": "6c59b74c330289204acf501c3958ba7dbbc7f3ed06a93d5ce7cceade695e708d",
+  "known_working_recovery_bytes": 146453,
+  "known_working_recovery_sha256": "204c96dbebdf0ba2a96205b4a9c54e2d3f1466f13c8517c6a42feab9b05af66d",
+  "compiler": "Debian Clang 19.1.7",
+  "notes": "Only the OEM update procedure writes temporary application. Diagnostic runtime has no erase, program, arbitrary address, option, reset, actuator or SD commands."
+}

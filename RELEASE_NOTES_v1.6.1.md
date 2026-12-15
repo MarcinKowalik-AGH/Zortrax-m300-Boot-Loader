@@ -16,3 +16,5 @@ A native C model reproduced the old refusal and confirmed the fixed installer ac
 - [English field-test procedure](docs/en/v1.6.1/README.md) · [Polski](docs/pl/v1.6.1/README.md)
 
 The 1.6 ST-LINK planner already used the correct boundary and is unchanged. For the existing RDP0-only ST-LINK and independent diagnostic 0.5.5 files, see [1.6 release notes](RELEASE_NOTES_v1.6.md). Do not remove RDP. Existing M300Boot 1.6 installations need no BOOT update for this installer-only fix. The 1.6 host package and its command `INSTALL V16` remain valid; the SD verifier for the new cards is `tools/verify_sd_v161.py`.
+
+For OEM v2/HW04, use the separate [experimental read-only UART audit kit](diagnostics/HW04_OEM_V2/README.md) only after confirming its prerequisites. Do not use the 1.6.1 SD installer on OEM v2.
